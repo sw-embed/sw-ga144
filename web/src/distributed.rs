@@ -181,6 +181,7 @@ mod tests {
             (Topology::Dual, 2, 3),
             (Topology::Ring, 5, 15),
             (Topology::Mesh, 62, 1953),
+            (Topology::Torus, 256, 32896),
         ] {
             let edges = topology.layout().links;
             let mut model = Distributed::new(topology);

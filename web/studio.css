@@ -192,3 +192,19 @@ button:disabled { cursor: default; opacity: .48; }
 @media (prefers-reduced-motion: reduce) {
   .transfer-pulse { animation: none; left: 65%; }
 }
+.torus-view { display: block; overflow: auto; }
+.torus-view .network-board {
+  width: clamp(36rem, 100%, 46rem); margin-inline: auto; transform: none;
+  border: 0; background: transparent;
+}
+.torus-view .package { --package-size: 1.8%; box-shadow: 0 .12rem 0 #0a161c; z-index: 2; }
+.torus-view .network-link { opacity: .55; height: 1px; }
+.torus-view .network-link.carrying { opacity: 1; height: 3px; z-index: 1; }
+.torus-view .package.processing, .torus-view .package[aria-pressed=true] { z-index: 3; }
+.torus-view .transfer-pulse { width: .35rem; height: .35rem; animation-duration: .14s; }
+.torus-view .wrap-stub {
+  background: repeating-linear-gradient(90deg, #73b3bc 0 3px, transparent 3px 6px);
+}
+.torus-view .wrap-stub.carrying {
+  background: repeating-linear-gradient(90deg, var(--waiting) 0 3px, transparent 3px 6px);
+}

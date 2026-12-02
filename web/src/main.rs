@@ -226,9 +226,13 @@ fn app() -> Html {
     {
         let advance_network = advance_network.clone();
         use_effect_with(
-            (*running, fractal_mode),
-            move |(is_running, fractal_mode)| {
-                let interval = if *fractal_mode { 160 } else { 320 };
+            (*running, *topology, fractal_mode),
+            move |(is_running, topology, fractal_mode)| {
+                let interval = if *fractal_mode || *topology == Topology::Torus {
+                    160
+                } else {
+                    320
+                };
                 let timer =
                     is_running.then(|| Interval::new(interval, move || advance_network.emit(())));
                 move || drop(timer)
@@ -363,9 +367,11 @@ fn app() -> Html {
                     <li>{"For your own program, run "}<code>{"./assemble program.f18"}</code>{", choose a node, and paste the listing under Load an assembler listing. Use entry address 0 for a program that starts at RAM address 0."}</li>
                 </ol>
                 <h3>{"Distributed sum"}</h3>
-                <p>{"Pick Distributed sum on Single, or open Dual, Ring, or Mesh to run it across 2, 5, or 62 chips. The mesh keeps Chip 63 and Chip 64 idle."}</p>
+                <p>{"Pick Distributed sum on Single, or open Dual, Ring, Mesh, or Torus to run it across 2, 5, 62, or 256 chips. The mesh keeps Chip 63 and Chip 64 idle."}</p>
                 <p>{"Step processes one chip. Run demo plays the steps in order, and Pause stops playback. The highlighted chip and Node 000 show where the current subtotal was calculated. The callout shows the values added. Pulses on the lit wires travel from the sender to the receiving chip."}</p>
                 <p>{"Node 000 on each chip runs F18 code. The browser passes the subtotals along the diagram’s links. This transport models who sends to whom and does not model serial timing or signaling."}</p>
+                <h3>{"Torus"}</h3>
+                <p>{"The left and right edges of the 32 × 8 grid join, as do the top and bottom. Use Unwrap grid to see the seams. Dashed wire ends connect to their matching ends on the opposite edge."}</p>
                 <h3>{"Fractal zoom"}</h3>
                 <p>{"On Mesh, choose Fractal zoom. Four chips start whole frames at staggered intervals. Node 000 on each chip computes the pixels in F18 code. The browser reads back completed frames and displays them in zoom order."}</p>
                 <p>{"Green highlights show computation. Amber shows frame readback. The job list lets you follow both stages while other chips are still computing."}</p>

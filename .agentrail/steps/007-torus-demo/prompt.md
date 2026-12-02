@@ -1,0 +1,1 @@
+Add a 32-by-8 torus of GA144 chips to Studio. Verify wraparound adjacency, selectable torus and flat views, and the distributed sum across all 256 chips.

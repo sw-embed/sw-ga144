@@ -132,8 +132,8 @@ your own Forth, assemble it with `./assemble` and paste the output into
 ### Distributed sum
 
 Pick **Distributed sum** on the **Single** tab or open **Dual**,
-**Ring**, or **Mesh**. The demo sums chip numbers across 1, 2, 5, or
-62 chips, respectively. Chip 63 and Chip 64 stay idle in the 8-by-8
+**Ring**, **Mesh**, or **Torus**. The demo sums chip numbers across
+1, 2, 5, 62, or 256 chips, respectively. Chip 63 and Chip 64 stay idle in the 8-by-8
 mesh.
 
 **Step** processes one chip. **Run demo** plays the steps, and
@@ -143,6 +143,12 @@ Each chip runs the same assembled F18 program to compute its
 subtotal. The browser passes those subtotals along the links of a
 spanning tree. The transport models the path of each value at the
 application level.
+
+**Torus** shows the 256 chips on a donut. Each chip has four direct
+neighbors, including across either seam. **Unwrap grid** shows the
+same links on a flat 32-by-8 grid. The dashed wire ends connect to
+matching ends on the opposite edge. Distributed sum finishes at
+Chip 01 with `32896` in T.
 
 ### Fractal zoom
 
