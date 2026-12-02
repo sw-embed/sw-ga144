@@ -1,0 +1,1 @@
+Added and verified the Torus tab with a wrapped 32-by-8 grid, donut and flat views, chip selection, and Distributed sum across 256 chips.

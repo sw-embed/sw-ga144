@@ -1,8 +1,9 @@
 number = 7
 slug = "torus-demo"
-status = "in-progress"
+status = "completed"
 description = "Add a 32-by-8 torus of GA144 chips to Studio. Verify wraparound adjacency, se..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T00:25:15"
-commits = []
+completed_at = "2026-12-02T00:28:44"
+commits = ["01f0b641469512d3fbee7bf331a7aed75ac02645"]

@@ -8,6 +8,10 @@ Categories include `feat` for new capabilities, `fix` for bug fixes,
 `build` for build and deployment, `docs` for documentation, and
 `chore` for repository and AgentRail bookkeeping.
 
+## 2026-12-02
+
+- 00:28 `feat` `01f0b64` Added a Torus tab with 256 chips and four neighbors per chip. Both axes wrap. The donut and unwrapped grid show the same links and run Distributed sum across all 256 chips.
+
 ## 2026-11-21
 
 - 12:02 `feat` `2c6a5f6` Added a mesh fractal demo that renders whole frames with F18 code on staggered chips and displays them in order. Distributed sum now shows directional pulses on the wires carrying each subtotal.
